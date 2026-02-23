@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>బాల మహాభారతం - Telugu Kids Story App</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #1a0533 0%, #2d0a5e 50%, #1a0533 100%);
+    min-height: 100vh;
+    color: #fff;
+  }
+
+  /* STARS BACKGROUND */
+  .stars {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-image:
+      radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+      radial-gradient(2px 2px at 40px 70px, #fff, transparent),
+      radial-gradient(1px 1px at 90px 40px, #fff, transparent),
+      radial-gradient(2px 2px at 130px 80px, #fff, transparent),
+      radial-gradient(1px 1px at 160px 30px, #fff, transparent),
+      radial-gradient(2px 2px at 200px 60px, #fff, transparent),
+      radial-gradient(1px 1px at 250px 90px, #fff, transparent),
+      radial-gradient(2px 2px at 300px 20px, #fff, transparent),
+      radial-gradient(1px 1px at 350px 70px, #fff, transparent),
+      radial-gradient(2px 2px at 400px 40px, #fff, transparent),
+      radial-gradient(1px 1px at 450px 80px, #fff, transparent),
+      radial-gradient(2px 2px at 500px 30px, #fff, transparent),
+      radial-gradient(1px 1px at 550px 60px, #fff, transparent),
+      radial-gradient(2px 2px at 600px 90px, #fff, transparent),
+      radial-gradient(1px 1px at 650px 20px, #fff, transparent),
+      radial-gradient(2px 2px at 700px 70px, #fff, transparent),
+      radial-gradient(1px 1px at 750px 40px, #fff, transparent),
+      radial-gradient(2px 2px at 800px 80px, #fff, transparent);
+    pointer-events: none; z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: relative; z-index: 10;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    padding: 14px 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .nav-logo { font-size: 20px; font-weight: 800; color: #ffd700; }
+  .nav-logo span { color: #fff; font-size: 13px; display: block; font-weight: 400; opacity: 0.7; }
+  .nav-right { font-size: 22px; cursor: pointer; }
+
+  /* HERO */
+  .hero {
+    position: relative; z-index: 1;
+    text-align: center; padding: 50px 20px 30px;
+  }
+  .hero-emoji { font-size: 70px; margin-bottom: 10px; animation: float 3s ease-in-out infinite; }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+  .hero h1 { font-size: 32px; font-weight: 900; color: #ffd700; text-shadow: 0 0 30px rgba(255,215,0,0.5); margin-bottom: 8px; }
+  .hero p { font-size: 14px; color: rgba(255,255,255,0.7); margin-bottom: 24px; }
+  .hero-badges { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+  .badge { background: rgba(255,215,0,0.15); border: 1px solid rgba(255,215,0,0.3); color: #ffd700; padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+  .badge:hover { background: rgba(255,215,0,0.3); }
+
+  /* MAIN CONTENT */
+  .main { position: relative; z-index: 1; padding: 20px; max-width: 900px; margin: auto; }
+
+  /* SCREEN SYSTEM */
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* HOME SCREEN */
+  .welcome-card {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 20px; padding: 24px; margin-bottom: 20px; text-align: center;
+  }
+  .welcome-card h2 { font-size: 18px; color: #ffd700; margin-bottom: 8px; }
+  .welcome-card p { font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.7; }
+
+  .section-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: rgba(255,255,255,0.4); margin-bottom: 14px; }
+
+  /* CHARACTER CARDS */
+  .char-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; margin-bottom: 24px; }
+  .char-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px; padding: 20px 14px; text-align: center; cursor: pointer;
+    transition: all 0.3s;
+  }
+  .char-card:hover, .char-card.active {
+    background: rgba(255,215,0,0.15);
+    border-color: #ffd700;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(255,215,0,0.2);
+  }
+  .char-card .char-emoji { font-size: 40px; margin-bottom: 8px; }
+  .char-card h3 { font-size: 14px; font-weight: 700; color: #ffd700; margin-bottom: 4px; }
+  .char-card p { font-size: 11px; color: rgba(255,255,255,0.6); }
+
+  /* STORY CARDS */
+  .story-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-bottom: 24px; }
+  .story-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px; padding: 20px; cursor: pointer;
+    transition: all 0.3s;
+  }
+  .story-card:hover {
+    background: rgba(255,215,0,0.12);
+    border-color: rgba(255,215,0,0.4);
+    transform: translateY(-3px);
+  }
+  .story-card .story-top { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .story-card .story-emoji { font-size: 36px; }
+  .story-card h3 { font-size: 15px; font-weight: 700; color: #ffd700; }
+  .story-card .story-meta { font-size: 11px; color: rgba(255,255,255,0.4); }
+  .story-card p { font-size: 12.5px; color: rgba(255,255,255,0.7); line-height: 1.7; }
+  .story-card .story-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
+  .difficulty { font-size: 11px; padding: 3px 10px; border-radius: 10px; font-weight: 600; }
+  .easy { background: rgba(72,199,142,0.2); color: #48c78e; }
+  .medium { background: rgba(255,193,7,0.2); color: #ffc107; }
+  .play-btn { background: #ffd700; color: #1a0533; padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: 700; border: none; cursor: pointer; }
+
+  /* READER SCREEN */
+  .back-btn {
+    background: rgba(255,255,255,0.15); border: none; color: #fff;
+    width: 36px; height: 36px; border-radius: 50%; font-size: 16px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    margin-bottom: 15px;
+  }
+  .reader-header {
+    background: linear-gradient(135deg, rgba(255,215,0,0.2), rgba(255,100,0,0.2));
+    padding: 20px 24px; border-radius: 20px 20px 0 0;
+  }
+  .reader-title h2 { font-size: 18px; font-weight: 800; color: #ffd700; }
+  
+  /* AUDIO PLAYER UI */
+  .audio-player {
+    background: rgba(0,0,0,0.3); padding: 16px 24px;
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  }
+  .audio-btn {
+    width: 42px; height: 42px; border-radius: 50%; border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; font-size: 16px;
+  }
+  .play-audio-btn { background: #ffd700; color: #1a0533; }
+  .progress-bar-container { flex: 1; min-width: 150px; }
+  .progress-bar { width: 100%; height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; cursor: pointer; }
+  .progress-fill { height: 100%; background: #ffd700; width: 0%; }
+
+  /* STORY TEXT */
+  .story-text-area { padding: 24px; background: rgba(255,255,255,0.05); border-radius: 0 0 20px 20px; }
+  .story-paragraph { font-size: 16px; line-height: 2.2; margin-bottom: 20px; }
+  .story-paragraph.highlight { color: #ffd700; font-weight: bold; }
+
+  /* CHATBOT UI */
+  .chat-messages { height: 300px; overflow-y: auto; padding: 15px; background: rgba(0,0,0,0.2); border-radius: 10px; margin-bottom: 10px; }
+  .msg { margin-bottom: 10px; display: flex; flex-direction: column; }
+  .msg.user { align-items: flex-end; }
+  .msg-bubble { padding: 10px 15px; border-radius: 15px; max-width: 80%; font-size: 14px; }
+  .bot .msg-bubble { background: rgba(255,255,255,0.1); }
+  .user .msg-bubble { background: #ffd700; color: #000; }
+  .chat-input-area { display: flex; gap: 10px; }
+  .chat-input { flex: 1; padding: 12px; border-radius: 20px; border: none; background: rgba(255,255,255,0.1); color: #fff; }
+  .chat-send { background: #ffd700; border: none; padding: 10px 20px; border-radius: 20px; cursor: pointer; }
+
+  /* BOTTOM NAV */
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(20, 5, 50, 0.95); backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(255,255,255,0.1);
+    display: flex; justify-content: space-around; padding: 10px 0 16px;
+  }
+  .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; opacity: 0.5; }
+  .nav-item.active { opacity: 1; color: #ffd700; }
+  .nav-icon { font-size: 22px; }
+  .nav-label { font-size: 10px; font-weight: 600; }
+
+  .pb { padding-bottom: 100px; }
+  
+  /* CHARACTERS */
+  .char-detail-card { background: rgba(255,255,255,0.06); padding: 20px; border-radius: 15px; margin-bottom: 15px; }
+
+  @media (max-width: 500px) {
+    .char-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<div class="stars"></div>
+
+<nav>
+  <div class="nav-logo">🏹 బాల మహాభారతం <span>పిల్లల కోసం తెలుగు కథలు</span></div>
+  <div class="nav-right">⚙️</div>
+</nav>
+
+<div class="hero">
+  <div class="hero-emoji">🏹</div>
+  <h1>బాల మహాభారతం</h1>
+  <p>పిల్లలకు తెలుగులో మహాభారత కథలు నేర్చుకోండి</p>
+  <div class="hero-badges">
+    <span class="badge" onclick="showScreen('screen-home')">🎧 ఆడియో కథలు</span>
+    <span class="badge" onclick="showScreen('screen-home')">🧠 క్విజ్ గేమ్స్</span>
+    <span class="badge" onclick="showScreen('screen-characters')">👥 పాత్రలు</span>
+    <span class="badge" onclick="showScreen('screen-chat')">💬 AI చాట్</span>
+  </div>
+</div>
+
+<div class="main pb">
+
+  <div class="screen active" id="screen-home">
+    <div class="welcome-card">
+      <h2>🙏 నమస్కారం చిన్నారులూ!</h2>
+      <p>మహాభారతంలోని అద్భుతమైన కథలు వినండి. మీకు నచ్చిన పాత్రను ఎంచుకోండి!</p>
+    </div>
+
+    <div class="section-label">⚔️ ప్రముఖ పాత్రలు</div>
+    <div class="char-grid">
+      <div class="char-card" onclick="showScreen('screen-characters')">
+        <div class="char-emoji">🏹</div>
+        <h3>అర్జునుడు</h3>
+      </div>
+      <div class="char-card" onclick="showScreen('screen-characters')">
+        <div class="char-emoji">👑</div>
+        <h3>శ్రీకృష్ణుడు</h3>
+      </div>
+      <div class="char-card" onclick="showScreen('screen-characters')">
+        <div class="char-emoji">💪</div>
+        <h3>భీముడు</h3>
+      </div>
+    </div>
+
+    <div class="section-label">📖 కథలు వినండి</div>
+    <div class="story-grid">
+      <div class="story-card" onclick="openStory('story1')">
+        <h3>🎯 ఏకలవ్యుడు</h3>
+        <p>గురుభక్తి మరియు పట్టుదల కథ.</p>
+        <button class="play-btn">▶ వినండి</button>
+      </div>
+      <div class="story-card" onclick="openStory('story2')">
+        <h3>🏹 అర్జునుడి పరీక్ష</h3>
+        <p>ఏకాగ్రత గురించి గొప్ప కథ.</p>
+        <button class="play-btn">▶ వినండి</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="screen" id="screen-story">
+    <button class="back-btn" onclick="showScreen('screen-home')">←</button>
+    <div class="reader-header">
+      <div class="reader-title">
+        <h2 id="story-title">కథ పేరు</h2>
+      </div>
+    </div>
+    <div class="audio-player">
+      <button class="audio-btn play-audio-btn" id="playBtn" onclick="toggleAudio()">▶</button>
+      <div class="progress-bar-container">
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+    </div>
+    <div class="story-text-area" id="storyTextArea"></div>
+  </div>
+
+  <div class="screen" id="screen-characters">
+    <button class="back-btn" onclick="showScreen('screen-home')">←</button>
+    <div class="section-label">👥 పాత్రలు</div>
+    <div class="char-detail-card">
+        <h2>🏹 అర్జునుడు</h2>
+        <p>పాండవుల మూడవ కుమారుడు. మహా విలుకాడు.</p>
+    </div>
+    <div class="char-detail-card">
+        <h2>👑 శ్రీకృష్ణుడు</h2>
+        <p>భగవంతుడు. అర్జునుని సారధి.</p>
+    </div>
+  </div>
+
+  <div class="screen" id="screen-chat">
+    <div class="section-label">💬 AI చాట్</div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="msg bot"><div class="msg-bubble">నమస్కారం! మహాభారతం గురించి అడగండి! 🙏</div></div>
+    </div>
+    <div class="chat-input-area">
+      <input class="chat-input" id="chatInput" placeholder="అర్జునుడు ఎవరు?" onkeypress="if(event.key==='Enter')sendMessage()"/>
+      <button class="chat-send" onclick="sendMessage()">➤</button>
+    </div>
+  </div>
+
+</div>
+
+<div class="bottom-nav">
+  <div class="nav-item active" onclick="showScreen('screen-home')" id="nav-home">
+    <div class="nav-icon">🏠</div><div class="nav-label">హోమ్</div>
+  </div>
+  <div class="nav-item" onclick="showScreen('screen-characters')" id="nav-characters">
+    <div class="nav-icon">👥</div><div class="nav-label">పాత్రలు</div>
+  </div>
+  <div class="nav-item" onclick="showScreen('screen-chat')" id="nav-chat">
+    <div class="nav-icon">💬</div><div class="nav-label">చాట్</div>
+  </div>
+</div>
+
+<script>
+  const stories = {
+    story1: {
+      title: 'ఏకలవ్యుడు',
+      paragraphs: ['ఏకలవ్యుడు గొప్ప విలుకాడు.','ద్రోణాచార్యుని తన గురువుగా భావించి విద్య నేర్చుకున్నాడు.','గురుదక్షిణగా తన బొటనవేలు ఇచ్చాడు.']
+    },
+    story2: {
+      title: 'అర్జునుడి పరీక్ష',
+      paragraphs: ['ద్రోణుడు పక్షి కన్నును గురి చూడమన్నాడు.','అర్జునుడికి పక్షి కన్ను మాత్రమే కనిపించింది.','అతని ఏకాగ్రత అందరికంటే గొప్పది.']
+    }
+  };
+
+  let currentStory = null;
+  let isPlaying = false;
+  let speechSynth = window.speechSynthesis;
+
+  function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    window.scrollTo(0,0);
+    if(speechSynth) speechSynth.cancel();
+    isPlaying = false;
+    document.getElementById('playBtn').textContent = '▶';
+  }
+
+  function openStory(id) {
+    currentStory = stories[id];
+    document.getElementById('story-title').textContent = currentStory.title;
+    document.getElementById('storyTextArea').innerHTML = currentStory.paragraphs.map(p => `<p class="story-paragraph">${p}</p>`).join('');
+    showScreen('screen-story');
+  }
+
+  function toggleAudio() {
+    if(isPlaying) {
+      speechSynth.cancel();
+      isPlaying = false;
+      document.getElementById('playBtn').textContent = '▶';
+    } else {
+      let utterance = new SpeechSynthesisUtterance(currentStory.paragraphs.join(' '));
+      utterance.lang = 'te-IN';
+      utterance.onend = () => { isPlaying = false; document.getElementById('playBtn').textContent = '▶'; };
+      speechSynth.speak(utterance);
+      isPlaying = true;
+      document.getElementById('playBtn').textContent = '⏸';
+    }
+  }
+
+  function sendMessage() {
+    const input = document.getElementById('chatInput');
+    const text = input.value;
+    if(!text) return;
+    addMsg(text, 'user');
+    input.value = '';
+    setTimeout(() => {
+        let reply = "మంచి ప్రశ్న! దీని గురించి మా కథల విభాగంలో చదవండి. 😊";
+        if(text.includes("అర్జున")) reply = "అర్జునుడు గొప్ప విలుకాడు మరియు పాండవ వీరుడు. 🏹";
+        addMsg(reply, 'bot');
+    }, 1000);
+  }
+
+  function addMsg(text, type) {
+    const box = document.getElementById('chatMessages');
+    box.innerHTML += `<div class="msg ${type}"><div class="msg-bubble">${text}</div></div>`;
+    box.scrollTop = box.scrollHeight;
+  }
+</script>
+</body>
+</html>
